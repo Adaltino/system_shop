@@ -1,0 +1,60 @@
+<div class="max-w-4xl mx-auto px-4 py-10">
+
+  <div class="flex items-center justify-between mb-8">
+    <h1 class="text-3xl font-bold">
+      My Cart
+    </h1>
+
+    <%= link_to "Continue Shopping",
+      root_path,
+      class: "text-gray-600 hover:text-black" %>
+  </div>
+
+  <% if @cart.cart_items.any? %>
+
+    <div class="space-y-4">
+      <% @cart.cart_items.each do |item| %>
+
+        <div class="bg-white border rounded-2xl p-6 flex justify-between items-center">
+
+          <div>
+            <h2 class="text-xl font-semibold">
+              <%= item.product.name %>
+            </h2>
+
+            <p class="text-gray-500">
+              Quantity:
+              <%= item.quantity %>
+            </p>
+
+            <p class="text-gray-900 font-bold mt-2">
+              <%= number_to_currency(item.product.price) %>
+            </p>
+          </div>
+
+          <%= button_to "Remove",
+            cart_item_path(item),
+            method: :delete,
+            class: "bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition" %>
+
+        </div>
+
+      <% end %>
+    </div>
+
+  <% else %>
+
+    <div class="bg-gray-100 rounded-2xl p-10 text-center">
+      <p class="text-gray-500 text-lg">
+        Your cart is empty
+      </p>
+    </div>
+
+  <% end %>
+
+  <div class="mt-8 flex justify-end">
+    <%= link_to "Checkout",
+      checkout_path,
+      class: "bg-black text-white px-6 py-3 rounded-xl hover:bg-gray-800 transition" %>
+  </div>
+</div>

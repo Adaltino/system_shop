@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "System Shop" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= yield :head %>
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="bg-gray-50">
+    <header class="bg-white border-b shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+        <%= link_to "SystemShop", root_path, class: "font-bold text-2xl text-gray-900" %>
+
+        <div class="flex items-center gap-4">
+          <% if user_signed_in? %>
+            <%= link_to "Cart", cart_path, class: "text-gray-700 hover:text-black transition" %>
+            <%= link_to "Orders", orders_path, class: "text-gray-700 hover:text-black transition" %>
+
+            <%= button_to "Logout",
+              destroy_user_session_path,
+              method: :delete,
+              class: "bg-black text-white px-4 py-2 rounded-lg hover:bg-gray-800 transition" %>
+          <% else %>
+            <%= link_to "Login", new_user_session_path, class: "text-gray-700 hover:text-black transition" %>
+          <% end %>
+        </div>
+      </div>
+    </header>
+
+    <% flash.each do |type, message| %>
+      <div class="p-4 mb-4 rounded-lg
+        <%= type == "notice" ? "bg-green-100 text-green-800" : "" %>
+        <%= type == "alert" ? "bg-red-100 text-red-800" : "" %>">
+        <%= message %>
+      </div>
+    <% end %>
+
+    <main class="max-w-7xl mx-auto px-4 py-8">
+      <%= yield %>
+    </main>
+  </body>
+</html>
